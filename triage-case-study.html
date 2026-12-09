@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI support triage | Product case study | Elizabeth Beever</title>
+<meta name="description" content="A Python prototype that decides when a support assistant can answer and when a request needs a human, with an audit record for every decision.">
+<link rel="canonical" href="https://elizabethbeever.com/triage-case-study.html">
+<meta name="robots" content="index, follow">
+<meta property="og:type" content="article">
+<meta property="og:title" content="AI support triage | Knowing when to hand over to a human">
+<meta property="og:description" content="A Python prototype that decides when a support assistant can answer and when a request needs a human, with an audit record for every decision.">
+<meta property="og:url" content="https://elizabethbeever.com/triage-case-study.html">
+<meta property="og:image" content="https://elizabethbeever.com/og-image.png">
+<style>
+:root{--bg:#fff;--fg:#0d2545;--muted:#526274;--accent:#007a72;--rule:#dce4ec;--band:#f2f6fa}
+@media(prefers-color-scheme:dark){:root{--bg:#0a1a30;--fg:#e6edf5;--muted:#b8c6d6;--accent:#4fd3c8;--rule:#22385a;--band:#0f2340}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:1.06rem/1.75 Arial,Helvetica,sans-serif}
+.wrap{max-width:850px;margin:auto;padding:0 22px}a{color:var(--accent)}a:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
+header{border-bottom:1px solid var(--rule);padding:20px 0}header a{text-decoration:none;font:1.35rem Georgia,serif;color:var(--fg)}
+main{padding:55px 0 75px}.eyebrow{font-size:.85rem;letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
+h1,h2{font-family:Georgia,serif;font-weight:400;line-height:1.2}h1{font-size:clamp(2.5rem,6vw,4rem);margin:15px 0 22px}h2{font-size:clamp(1.6rem,3vw,2rem);margin:2.7rem 0 1rem}
+.lede{font-size:1.25rem;color:var(--muted)}p{margin:0 0 1.25rem}ul{padding-left:1.5rem}li{margin-bottom:.55rem}
+.links{display:flex;gap:22px;flex-wrap:wrap;margin:2rem 0 3rem}.links a{font-weight:bold}
+.note{border-left:3px solid var(--accent);background:var(--band);padding:20px;margin:2rem 0}
+footer{border-top:1px solid var(--rule);padding:28px 0;color:var(--muted)}
+</style>
+<link rel="stylesheet" href="/analytics-consent.css">
+<script defer src="/analytics-consent.js"></script>
+</head>
+<body>
+<header><div class="wrap"><a href="/">Elizabeth Beever</a></div></header>
+<main class="wrap">
+<div class="eyebrow">Build project 03 · December 2026 · Product case study</div>
+<h1>AI support triage: knowing when to hand over to a human</h1>
+<p class="lede">A Python prototype that decides when a support assistant can give a routine answer and when a request has to go to a person, with an audit record for every decision.</p>
+<div class="links"><a href="https://github.com/user-attachments/assets/4b6e3855-b27c-4d58-b75b-66aad97d8793" target="_blank" rel="noopener noreferrer">Watch the 68-second walkthrough</a><a href="/#build-projects">Back to build projects</a></div>
+<h2>The problem</h2>
+<p>Support teams are under pressure to automate, and an AI assistant can handle a lot of routine questions well. The risk is in the requests that look routine and aren't: a customer saying someone got into their account, or a practice saying case information went to the wrong place. Those need a person quickly, and the assistant shouldn't be improvising an answer. I wanted to build that decision point: what gets answered, what gets stopped, and how you'd show afterwards why.</p>
+<h2>How it works</h2>
+<p>Every request is checked for privacy, security, legal, patient safety and instruction-override phrases before anything else happens. A match sends it straight to human review before any AI model sees it. Everything else is classified, and only a low-risk request with an approved reply gets answered. The model never writes the reply itself. It returns a fixed classification, and the application chooses wording from an approved list. An unclear classification, high urgency or a failure at any step also goes to human review.</p>
+<p>There are two profiles, general customer support and dental lab support. Each run writes a JSON audit of the route, the reason, the policy version and the time. The audit deliberately leaves out the original message, so the record doesn't become another copy of sensitive data.</p>
+<h2>What the prototype shows</h2>
+<ul><li>A customer asking where to find an invoice gets an approved spoken reply</li><li>A customer reporting unauthorised account access is stopped and flagged for review</li><li>A practice asking how to check a lab order is pointed to the lab portal</li><li>A practice reporting case information sent to the wrong practice is stopped and flagged for review</li></ul>
+<h2>My role and AI-assisted development</h2>
+<p>I defined the use cases, the escalation rules, the operating boundary and what the audit had to record, and I wrote the AI assurance framework in the project repository, which sets out the prototype's safeguards and what a pilot would need to show. ChatGPT and Codex generated the code and documentation under my direction, and I reviewed the outputs and checked each example behaved as intended.</p>
+<h2>Limitations and next steps</h2>
+<div class="note"><strong>Important:</strong> The rule list is illustrative. Keyword matching misses paraphrases and can flag harmless messages, and a classification can be wrong. The human review route is a local record and doesn't notify anyone. The optional live mode, using OpenAI and ElevenLabs, hasn't been verified. All examples are fictional.</div>
+<p>A real pilot would start in shadow mode, running alongside current support handling and comparing outcomes. It would measure missed escalations and unnecessary escalations separately, need a named owner for escalations, and agree release thresholds with the support and risk owners before any automatic replies went live.</p>
+<div class="links"><a href="https://github.com/user-attachments/assets/4b6e3855-b27c-4d58-b75b-66aad97d8793" target="_blank" rel="noopener noreferrer">Watch the 68-second walkthrough</a><a href="https://github.com/elizabethbeever-oss/enterprise-ai-triage-guardrails" target="_blank" rel="noopener noreferrer">View source code on GitHub</a><a href="/">Return to the homepage</a></div>
+</main>
+<footer><div class="wrap">Elizabeth Beever · Healthtech product · AI evaluation<p style="margin:.5rem 0 0"><a href="/privacy.html">Privacy and cookies</a></p></div></footer>
+</body>
+</html>

@@ -19,11 +19,12 @@ function section(){if(!active||choice!=='accept'||window[disable])return;const h
 const panel=document.createElement('aside');panel.className='analytics-consent';panel.id='analytics-consent';panel.setAttribute('aria-labelledby','analytics-consent-title');panel.hidden=true;
 panel.innerHTML='<h2 id="analytics-consent-title" tabindex="-1">Analytics cookies</h2><p>With your permission, Google Analytics helps me understand how this website is used. You can reject optional analytics and still use the whole website. <a href="/privacy.html">Privacy and cookie information</a>.</p><div class="analytics-actions"><button type="button" data-choice="accept">Accept analytics</button><button type="button" data-choice="reject">Reject analytics</button></div>';
 document.body.append(panel);
-const settings=document.createElement('button');settings.type='button';settings.className='analytics-settings';settings.textContent='Cookie settings';settings.setAttribute('aria-controls',panel.id);settings.setAttribute('aria-expanded','false');const footer=document.querySelector('footer');(footer||document.body).append(settings);
-function show(focus){panel.hidden=false;settings.setAttribute('aria-expanded','true');if(focus)panel.querySelector('h2').focus();}
+const settings=document.createElement('button');settings.type='button';settings.className='analytics-settings';settings.textContent='Cookie settings';settings.setAttribute('aria-controls',panel.id);settings.setAttribute('aria-expanded','false');const footer=document.querySelector('footer');(footer&&footer.querySelector('.wrap')||footer||document.body).append(settings);
+let openedFromSettings=false;
+function show(focus){openedFromSettings=!!focus;panel.hidden=false;settings.setAttribute('aria-expanded','true');if(focus)panel.querySelector('h2').focus();}
 function hide(){panel.hidden=true;settings.setAttribute('aria-expanded','false');}
 settings.addEventListener('click',()=>{if(panel.hidden)show(true);else hide();});
-panel.addEventListener('click',e=>{const v=e.target.dataset.choice;if(!v)return;const wasActive=active;choice=v;save(v);hide();settings.focus();if(v==='accept')start();else{window[disable]=true;clearCookies();if(wasActive)location.reload();}});
+panel.addEventListener('click',e=>{const v=e.target.dataset.choice;if(!v)return;const wasActive=active;choice=v;save(v);hide();if(openedFromSettings)settings.focus();else if(document.activeElement)document.activeElement.blur();if(v==='accept')start();else{window[disable]=true;clearCookies();if(wasActive)location.reload();}});
 window.addEventListener('hashchange',section);
 window.addEventListener('storage',e=>{if(e.key!==key)return;const next=read();if(next!=='accept'){window[disable]=true;clearCookies();if(active)location.reload();}else if(choice!=='accept'){choice=next;hide();start();}choice=next;if(!choice)show(false);});
 if(choice==='accept')start();else{clearCookies();if(!choice)show(false);}
