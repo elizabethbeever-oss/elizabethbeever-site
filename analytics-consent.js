@@ -25,6 +25,8 @@ function show(focus){openedFromSettings=!!focus;panel.hidden=false;settings.setA
 function hide(){panel.hidden=true;settings.setAttribute('aria-expanded','false');}
 settings.addEventListener('click',()=>{if(panel.hidden)show(true);else hide();});
 panel.addEventListener('click',e=>{const v=e.target.dataset.choice;if(!v)return;const wasActive=active;choice=v;save(v);hide();if(openedFromSettings)settings.focus();else if(document.activeElement)document.activeElement.blur();if(v==='accept')start();else{window[disable]=true;clearCookies();if(wasActive)location.reload();}});
+function linkClick(e){if(!active||choice!=='accept'||window[disable])return;const a=e.target.closest&&e.target.closest('a[href]');if(!a)return;let u;try{u=new URL(a.href,location.href);}catch{return;}const h=u.hostname.replace(/^www\./,'');const dest=h.endsWith('linkedin.com')?'linkedin':h.endsWith('substack.com')?'substack':h==='github.com'?'github':h.endsWith('streamlit.app')?'demo':null;if(!dest)return;window.gtag('event','contact_click',{send_to:id,link_destination:dest,link_domain:h,link_url:u.origin+u.pathname,page_location:location.origin+location.pathname});}
+document.addEventListener('click',linkClick,true);
 window.addEventListener('hashchange',section);
 window.addEventListener('storage',e=>{if(e.key!==key)return;const next=read();if(next!=='accept'){window[disable]=true;clearCookies();if(active)location.reload();}else if(choice!=='accept'){choice=next;hide();start();}choice=next;if(!choice)show(false);});
 if(choice==='accept')start();else{clearCookies();if(!choice)show(false);}
